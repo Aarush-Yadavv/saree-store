@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* Brand tokens. Each --color-* becomes utilities like bg-maroon, text-gold */
+@theme {
+  --color-ivory: #FBF7F0;
+  --color-cream: #F3EBDD;
+  --color-maroon: #6B1F2A;
+  --color-maroon-dark: #521620;
+  --color-rose: #B76E79;
+  --color-gold: #B8975A;
+  --color-gold-light: #E6D5B0;
+  --color-ink: #2B2321;
+  --color-muted: #6E6259;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold tracking-tight;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-gold-light);
+  }
+}
